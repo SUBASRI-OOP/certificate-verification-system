@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Certificate Verifier</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container glass-panel">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h1>CertiChain</h1>
+            <p>AI & Blockchain Powered Certificate Verification</p>
+        </header>
+
+        <main>
+            <div class="upload-area" id="drop-zone">
+                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                <h3>Drag & Drop Certificate</h3>
+                <p>or click to browse</p>
+                <input type="file" id="file-input" accept=".png,.jpg,.jpeg,.pdf,image/*,application/pdf" hidden>
+            </div>
+
+            <div class="preview-area hidden" id="preview-area">
+                <img id="image-preview" src="" alt="Certificate Preview">
+                <p class="file-name" id="file-name">certificate.png</p>
+                <button class="btn btn-secondary" id="reset-btn">
+                    <i class="fa-solid fa-rotate-right"></i> Choose Another
+                </button>
+            </div>
+
+            <div class="actions">
+                <button class="btn btn-primary btn-large" id="verify-btn" disabled>
+                    <i class="fa-solid fa-magnifying-glass"></i> Verify Authenticity
+                </button>
+                <button class="btn btn-outline" id="store-btn" disabled>
+                    <i class="fa-solid fa-link"></i> Admin: Register on Blockchain
+                </button>
+            </div>
+
+            <div class="loading hidden" id="loading-spinner">
+                <div class="spinner"></div>
+                <p>Analyzing document...</p>
+            </div>
+
+            <div class="result-area hidden" id="result-area">
+                <div class="status-badge" id="status-badge">
+                    <i class="icon" id="status-icon"></i>
+                    <span id="status-text">Status</span>
+                </div>
+                <div class="result-details">
+                    <p class="reason" id="result-reason">Reason details go here...</p>
+                    <div class="hash-box">
+                        <span class="hash-label">Document Hash (SHA-256)</span>
+                        <code id="doc-hash">...</code>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Secured by cryptographic hash functions and Ethereum technology</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
